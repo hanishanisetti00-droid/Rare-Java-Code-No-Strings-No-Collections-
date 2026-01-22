@@ -1,0 +1,38 @@
+class SelfDescribingNumber {
+
+    public static void main(String[] args) {
+        int num = 1210;
+        int temp = num;
+        int len = 0;
+
+        while (temp > 0) {
+            len++;
+            temp /= 10;
+        }
+
+        boolean isValid = true;
+
+        for (int i = 0; i < len; i++) {
+            int count = 0;
+            temp = num;
+
+            while (temp > 0) {
+                if (temp % 10 == i)
+                    count++;
+                temp /= 10;
+            }
+
+            int digit = (int)(num / Math.pow(10, len - i - 1)) % 10;
+
+            if (digit != count) {
+                isValid = false;
+                break;
+            }
+        }
+
+        if (isValid)
+            System.out.println(num + " is a Self-Describing Number");
+        else
+            System.out.println(num + " is NOT a Self-Describing Number");
+    }
+}
